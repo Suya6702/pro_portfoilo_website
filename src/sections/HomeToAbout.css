@@ -55,6 +55,7 @@
   align-items: center;
   overflow: hidden;
   background-color: transparent;
+  pointer-events: none;
 }
 
 .home-to-about.is-desktop-pinned .about-section {

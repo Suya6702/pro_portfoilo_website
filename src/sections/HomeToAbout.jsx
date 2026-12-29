@@ -62,6 +62,7 @@ function HomeToAbout({ home, about }) {
         ctx = null;
       }
       activeTrigger = null;
+      aboutLayer.style.pointerEvents = '';
       wrapper.classList.remove('is-desktop-pinned', 'is-mobile-flow');
     }
 
@@ -99,6 +100,10 @@ function HomeToAbout({ home, about }) {
               scrub: true,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              // Let clicks pass through to Home until About is open on screen.
+              onUpdate: (self) => {
+                aboutLayer.style.pointerEvents = self.progress > 0.55 ? 'auto' : 'none';
+              },
             },
           });
 
@@ -210,10 +215,24 @@ function HomeToAbout({ home, about }) {
       }, wrapper);
     }
 
-    // Clicking any #about link scrolls smoothly to the revealed About state on desktop.
-    function handleAboutAnchorClick(event) {
-      const link = event.target.closest('a[href="#about"]');
-      if (!link || !activeTrigger || !wrapper.classList.contains('is-desktop-pinned')) {
+    // Clicking any #home link scrolls all the way to the top (past the GSAP pin spacer),
+    // and clicking any #about link lands on the revealed About state on desktop.
+    function handleAnchorClick(event) {
+      const homeLink = event.target.closest('a[href="#home"]');
+      if (homeLink) {
+        event.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth',
+        });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#home');
+        }
+        return;
+      }
+
+      const aboutLink = event.target.closest('a[href="#about"]');
+      if (!aboutLink || !activeTrigger || !wrapper.classList.contains('is-desktop-pinned')) {
         return;
       }
 
@@ -222,6 +241,9 @@ function HomeToAbout({ home, about }) {
         top: activeTrigger.end,
         behavior: 'smooth',
       });
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#about');
+      }
     }
 
     let resizeTimer;
@@ -237,7 +259,7 @@ function HomeToAbout({ home, about }) {
     }
 
     setupAnimation();
-    document.addEventListener('click', handleAboutAnchorClick);
+    document.addEventListener('click', handleAnchorClick);
     window.addEventListener('resize', handleResize);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
@@ -252,7 +274,7 @@ function HomeToAbout({ home, about }) {
     return () => {
       isMounted = false;
       clearTimeout(resizeTimer);
-      document.removeEventListener('click', handleAboutAnchorClick);
+      document.removeEventListener('click', handleAnchorClick);
       window.removeEventListener('resize', handleResize);
       teardown();
       wrapper.classList.remove('is-reduced-motion');
