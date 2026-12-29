@@ -1,12 +1,9 @@
 // Contact section: dark green full-width layout with copyable email, social links,
 // resume download button, validated Formspree contact form and compact footer.
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+// Content stays anchored in place so the building squares behind it reveal the text like an engraving.
+import { useState } from 'react';
 import { contactContent } from '../content.js';
 import './Contact.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 // Simple email format check for client-side form validation.
 function isValidEmail(value) {
@@ -14,9 +11,6 @@ function isValidEmail(value) {
 }
 
 function Contact() {
-  const sectionRef = useRef(null);
-  const contentRef = useRef(null);
-
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -24,41 +18,6 @@ function Contact() {
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'failed'
   const [statusMessage, setStatusMessage] = useState('');
   const [copyState, setCopyState] = useState('idle'); // 'idle' | 'copied' | 'failed'
-
-  // Fade and rise section content on scroll (skipped for reduced motion).
-  useEffect(() => {
-    const section = sectionRef.current;
-    const content = contentRef.current;
-    if (!section || !content) {
-      return;
-    }
-
-    const mm = gsap.matchMedia();
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const blocks = content.querySelectorAll('[data-contact-reveal]');
-
-      gsap.fromTo(
-        blocks,
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 80%',
-            once: true,
-            refreshPriority: -1,
-          },
-        }
-      );
-    });
-
-    return () => mm.revert();
-  }, []);
 
   // Copies email address to clipboard with a clear label confirmation.
   async function handleCopyEmail() {
@@ -155,16 +114,16 @@ function Contact() {
         : contactContent.copyButtonLabel;
 
   return (
-    <section id={contactContent.id} ref={sectionRef} className="contact-section">
-      <div ref={contentRef} className="container contact-inner">
-        <header className="contact-header" data-contact-reveal>
+    <section id={contactContent.id} className="contact-section">
+      <div className="container contact-inner">
+        <header className="contact-header">
           <h2 className="contact-heading">{contactContent.title}</h2>
           <p className="contact-subtitle">{contactContent.subtitle}</p>
         </header>
 
         <div className="contact-grid">
           {/* Left column: email + copy, social links and resume download */}
-          <div className="contact-info" data-contact-reveal>
+          <div className="contact-info">
             <div className="contact-group">
               <p className="contact-label">{contactContent.emailLabel}</p>
               <a href={`mailto:${contactContent.email}`} className="contact-email">
@@ -215,7 +174,6 @@ function Contact() {
             className="contact-form"
             onSubmit={handleSubmit}
             noValidate
-            data-contact-reveal
           >
             <div className="contact-field">
               <label htmlFor="contact-name" className="contact-field-label">
@@ -302,7 +260,7 @@ function Contact() {
         </div>
 
         {/* Minimal footer inside the dark green Contact band */}
-        <footer className="contact-footer" data-contact-reveal>
+        <footer className="contact-footer">
           <p className="contact-copyright">{contactContent.footer.copyright}</p>
           <a href={contactContent.footer.backToTopHref} className="contact-top-link">
             {contactContent.footer.backToTopLabel} ↑

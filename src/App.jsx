@@ -8,6 +8,7 @@ import About from './sections/About.jsx';
 import Skills from './sections/Skills.jsx';
 import Projects from './sections/Projects.jsx';
 import Experience from './sections/Experience.jsx';
+import ExperienceToContact from './sections/ExperienceToContact.jsx';
 import Contact from './sections/Contact.jsx';
 
 function App() {
@@ -24,7 +25,9 @@ function App() {
         <Skills />
         <Projects />
         <Experience />
-        <Contact />
+        <ExperienceToContact>
+          <Contact />
+        </ExperienceToContact>
       </main>
     </>
   );

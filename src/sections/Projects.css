@@ -6,6 +6,7 @@
   border-top: 1px solid var(--border-subtle);
   scroll-margin-top: var(--navbar-height);
 }
+
 .projects-header {
   margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
 }
@@ -111,6 +112,7 @@
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

@@ -349,7 +349,7 @@ export const contactContent = {
   linksLabel: 'Connect',
   links: [
     { label: 'LinkedIn', href: 'https://linkedin.com/in/suyash-ghunake' },
-    { label: 'GitHub', href: 'https://github.com/suyashghunake' },
+    { label: 'GitHub', href: 'https://github.com/suya6702' },
   ],
   resumeLabel: 'Download Resume',
   resumeUrl: '/resume.pdf',
