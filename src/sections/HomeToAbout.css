@@ -1,0 +1,81 @@
+/* Styles for the Home-to-About scroll transition (HomeToAbout.jsx). */
+
+.home-to-about {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.home-to-about-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.home-to-about-home {
+  position: relative;
+  z-index: 1;
+}
+
+/* Expanding off-white rectangle (#F5F3EA) emerging from the bottom centre */
+.home-to-about-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background-color: var(--bg-about);
+  opacity: 0;
+  clip-path: inset(96% 42% 0% 42% round 12px 12px 0px 0px);
+  pointer-events: none;
+  will-change: clip-path, opacity;
+}
+
+.home-to-about-about {
+  position: relative;
+  z-index: 20;
+}
+
+/* Desktop pinned mode: wrapper pins Home + curtain + About together */
+.home-to-about.is-desktop-pinned {
+  height: calc(100svh - var(--navbar-height));
+  overflow: hidden;
+}
+
+.home-to-about.is-desktop-pinned .home-to-about-stage {
+  height: 100%;
+}
+
+.home-to-about.is-desktop-pinned .home-to-about-home {
+  height: 100%;
+}
+
+.home-to-about.is-desktop-pinned .home-to-about-about {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.home-to-about.is-desktop-pinned .about-section {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: clamp(1.25rem, 3vh, 2.75rem) 0;
+  background-color: transparent;
+}
+
+/* Mobile / tall About mode: About flows normally right below the pinned stage */
+.home-to-about.is-mobile-flow .home-to-about-about {
+  background-color: var(--bg-about);
+}
+
+/* Reduced motion: hide the transition curtain and render About statically */
+.home-to-about.is-reduced-motion .home-to-about-curtain {
+  display: none;
+}
+
+.home-to-about.is-reduced-motion .home-to-about-about {
+  background-color: var(--bg-about);
+}

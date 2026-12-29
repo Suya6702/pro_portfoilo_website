@@ -1,0 +1,33 @@
+// Main layout component: renders navigation, the Home section and empty section placeholders.
+import { useEffect } from 'react';
+import { siteInfo } from './content.js';
+import Navbar from './sections/Navbar.jsx';
+import HomeToAbout from './sections/HomeToAbout.jsx';
+import Home from './sections/Home.jsx';
+import About from './sections/About.jsx';
+import Skills from './sections/Skills.jsx';
+import Projects from './sections/Projects.jsx';
+import Experience from './sections/Experience.jsx';
+import Contact from './sections/Contact.jsx';
+
+function App() {
+  // Keep the browser tab title synced with content.js.
+  useEffect(() => {
+    document.title = siteInfo.pageTitle;
+  }, []);
+
+  return (
+    <>
+      <Navbar />
+      <main>
+        <HomeToAbout home={<Home />} about={<About />} />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
+    </>
+  );
+}
+
+export default App;

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Portrait placeholder for Suyash Ghunake">
+  <!-- Transparent-background monochrome portrait cutout placeholder (no gradients) -->
+  <!-- Head and neck -->
+  <ellipse cx="300" cy="208" rx="92" ry="114" fill="#3D4F32" />
+  <rect x="256" y="295" width="88" height="84" fill="#3D4F32" />
+
+  <!-- Subtle minimal hair crown contour -->
+  <path d="M210 185 C208 110, 245 76, 304 76 C362 76, 396 112, 392 184 C378 142, 344 128, 300 128 C256 128, 224 142, 210 185 Z" fill="#3D4F32" />
+
+  <!-- Ears -->
+  <ellipse cx="206" cy="214" rx="14" ry="26" fill="#3D4F32" />
+  <ellipse cx="394" cy="214" rx="14" ry="26" fill="#3D4F32" />
+
+  <!-- Shoulders and torso anchored flush to bottom (y=720) -->
+  <path d="M64 720 C68 552, 118 424, 214 374 C242 360, 266 356, 300 356 C334 356, 358 360, 386 374 C482 424, 532 552, 536 720 Z" fill="#3D4F32" />
+
+  <!-- Clean flat collar linework in pale sage for subtle editorial detail -->
+  <path d="M242 368 L300 442 L358 368" fill="none" stroke="#DEE1C9" stroke-width="4" stroke-linejoin="round" />
+  <line x1="300" y1="442" x2="300" y2="720" stroke="#DEE1C9" stroke-width="2" />
+
+  <!-- Small minimal label inside the placeholder torso -->
+  <text
+    x="300"
+    y="618"
+    text-anchor="middle"
+    fill="#DEE1C9"
+    font-family="Arial, sans-serif"
+    font-size="15"
+    font-weight="600"
+    letter-spacing="2.2"
+  >
+    PHOTO PLACEHOLDER
+  </text>
+  <text
+    x="300"
+    y="646"
+    text-anchor="middle"
+    fill="#DEE1C9"
+    font-family="Arial, sans-serif"
+    font-size="13"
+    letter-spacing="0.4"
+  >
+    Replace public/images/suyash-portrait.svg
+  </text>
+</svg>

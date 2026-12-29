@@ -1,0 +1,45 @@
+/*
+  theme.css
+  ---------
+  Single place to control the site's colour palette, fonts and layout sizes.
+*/
+
+:root {
+  /* Colour palette */
+  --bg-canvas: #E5E8CE;       /* Page background */
+  --bg-about: #F5F3EA;        /* Off-white About section & reveal rectangle */
+  --bg-contact: #3D4F32;      /* Dark green Contact section background */
+  --text-contact: #DEE1C9;    /* Pale sage text on the Contact section */
+  --overlay-skills: #DEE1C9;  /* Light sage overlay over the Skills background image */
+  --text-display: #789575;    /* Hero display headline */
+  --accent-primary: #394D38;  /* Solid button & primary accent */
+  --btn-text: #E5E8CE;        /* Text inside dark button */
+  --text-heading: #3E523C;    /* Headings, nav, "Get Started" */
+  --text-body: #546952;       /* Body copy & right-side icon strokes */
+  --border-subtle: #C4CAAE;   /* Horizontal dividers */
+  --neutral-mid: #6E726A;     /* Photo midtone tint */
+  --neutral-dark: #252A24;    /* Photo shadows */
+
+  /* Fonts */
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-subtitle: clamp(2rem, 3.2vw, 3rem);
+  --text-section: clamp(2.5rem, 6vw, 4.5rem);
+  --text-hero: clamp(3.6rem, 11.5vw, 10.5rem);
+
+  /* Layout measurements */
+  --navbar-height: 5rem;
+  --container-width: 1400px;
+  --container-padding: clamp(1.25rem, 3vw, 3rem);
+  --section-padding: clamp(3.5rem, 7vw, 6rem);
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --transition-fast: 180ms ease;
+}

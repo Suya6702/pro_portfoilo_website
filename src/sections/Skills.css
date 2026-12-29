@@ -1,0 +1,253 @@
+/* Styles for the Skills section (Skills.jsx). Uses theme.css variables only. */
+
+.skills-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(100svh - var(--navbar-height));
+  padding: clamp(1.25rem, 3vh, 2.75rem) 0;
+  background-color: var(--bg-canvas);
+  border-top: 1px solid var(--border-subtle);
+  overflow: hidden;
+  scroll-margin-top: var(--navbar-height);
+}
+
+/* Full-bleed parallax background container clipped to the section bounds */
+.skills-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skills-bg-image {
+  position: absolute;
+  top: -25%;
+  left: 0;
+  width: 100%;
+  height: 150%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Light #DEE1C9 wash over the background image so cards and text remain readable */
+.skills-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--overlay-skills);
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+/* Keeps heading and cards crisply layered above the parallax background */
+.skills-content {
+  position: relative;
+  z-index: 2;
+}
+
+.skills-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: clamp(1.25rem, 2.6vh, 2.5rem);
+}
+
+.skills-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text-heading);
+}
+
+.skills-subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.1vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-body);
+}
+
+/* Desktop: 4 columns × 2 balanced rows (Card 1 spans 2 columns) */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.3vw, 1.25rem);
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.9rem, 1.8vh, 1.65rem);
+  padding: clamp(1.1rem, 2vh, 1.75rem);
+  border-radius: 14px;
+}
+
+.skill-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.skill-card-index {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.skill-card-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* First featured card: spans 2 columns, filled dark green */
+.skill-card-featured {
+  grid-column: span 2;
+  padding: clamp(1.25rem, 2.2vh, 2rem);
+  background-color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  color: var(--btn-text);
+}
+
+.skill-card-featured .skill-card-title {
+  font-size: clamp(1.25rem, 1.65vw, 1.65rem);
+}
+
+.skill-card-featured .skill-card-index {
+  color: var(--border-subtle);
+}
+
+/* Outlined cards (cards 2–7) with subtle frosted canvas tint for legibility over waves */
+.skill-card-outlined {
+  background-color: color-mix(in srgb, var(--bg-canvas) 82%, transparent);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--text-heading);
+  color: var(--text-heading);
+}
+
+.skill-card-outlined .skill-card-index {
+  color: var(--text-body);
+}
+
+/* Compact pill tags inside every card */
+.skill-tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.38rem, 0.55vw, 0.5rem);
+}
+
+.skill-tag {
+  padding: clamp(0.32rem, 0.55vh, 0.44rem) clamp(0.65rem, 0.85vw, 0.88rem);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: clamp(0.74rem, 0.82vw, 0.84rem);
+  font-weight: 500;
+  line-height: 1.15;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Tag colours on the dark featured card */
+.skill-card-featured .skill-tag {
+  border: 1px solid var(--border-subtle);
+  color: var(--btn-text);
+  background-color: transparent;
+}
+
+.skill-card-featured .skill-tag:hover {
+  background-color: var(--btn-text);
+  border-color: var(--btn-text);
+  color: var(--accent-primary);
+}
+
+/* Tag colours on the outlined cards */
+.skill-card-outlined .skill-tag {
+  border: 1px solid var(--border-subtle);
+  color: var(--text-body);
+  background-color: transparent;
+}
+
+.skill-card-outlined .skill-tag:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--btn-text);
+}
+
+/* Disable parallax sizing on mobile and when reduced motion is enabled */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .skills-bg-image {
+    top: 0;
+    height: 100%;
+    transform: none;
+  }
+}
+
+/* Disable hover colour transitions when reduced motion is enabled */
+@media (prefers-reduced-motion: reduce) {
+  .skill-tag {
+    transition: none;
+  }
+}
+
+/* Tablet: normal page height and two columns for readability */
+@media (max-width: 900px) {
+  .skills-section {
+    height: auto;
+    padding: var(--section-padding) 0;
+  }
+
+  .skills-header {
+    gap: 0.75rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .skill-card {
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .skill-card-featured {
+    grid-column: span 2;
+  }
+
+  .skill-tags {
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    padding: 0.44rem 0.9rem;
+    font-size: var(--text-sm);
+  }
+}
+
+/* Mobile: one column */
+@media (max-width: 600px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card-featured {
+    grid-column: span 1;
+  }
+}
